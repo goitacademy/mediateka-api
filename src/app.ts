@@ -3,6 +3,7 @@ import express from "express";
 import { pinoHttp } from "pino-http";
 import { authRouter } from "./auth/auth.router.ts";
 import { logger } from "./logger.ts";
+import { mediaRouter } from "./media/media.router.ts";
 import { errorHandler } from "./middleware/error-handler.ts";
 import { notFound } from "./middleware/not-found.ts";
 
@@ -26,6 +27,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/auth", authRouter);
+app.use("/media", mediaRouter);
 
 app.use(notFound);
 app.use(errorHandler);
