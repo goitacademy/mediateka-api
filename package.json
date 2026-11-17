@@ -21,6 +21,16 @@
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
     "better-sqlite3": "~12.11.1"
+  },
+  "scripts": {
+    "setup": "node -e \"fs.existsSync('.env') || fs.copyFileSync('.env.example', '.env')\" && npm install && prisma generate",
+    "db:reset": "prisma migrate reset --force && prisma db seed",
+    "dev": "node --watch --env-file=.env src/server.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   }
 }
