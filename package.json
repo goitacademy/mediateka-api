@@ -8,6 +8,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/http-errors": "^2.0.5",
     "@types/node": "^24.19.2",
     "@types/supertest": "^7.2.1",
     "eslint": "^10.15.0",
@@ -22,7 +24,12 @@
     "@prisma/adapter-better-sqlite3": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "~12.11.1"
+    "better-sqlite3": "~12.11.1",
+    "express": "^5.3.0",
+    "http-errors": "^2.0.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
   },
   "scripts": {
     "setup": "node -e \"fs.existsSync('.env') || fs.copyFileSync('.env.example', '.env')\" && npm install && prisma generate",
