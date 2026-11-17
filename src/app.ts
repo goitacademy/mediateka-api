@@ -1,5 +1,7 @@
+import cookieParser from "cookie-parser";
 import express from "express";
 import { pinoHttp } from "pino-http";
+import { authRouter } from "./auth/auth.router.ts";
 import { logger } from "./logger.ts";
 import { errorHandler } from "./middleware/error-handler.ts";
 import { notFound } from "./middleware/not-found.ts";
@@ -21,6 +23,9 @@ app.use(
   }),
 );
 app.use(express.json());
+app.use(cookieParser());
+
+app.use("/auth", authRouter);
 
 app.use(notFound);
 app.use(errorHandler);
