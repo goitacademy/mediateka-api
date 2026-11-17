@@ -64,7 +64,15 @@ When you are done, delete `cookies.txt`.
 
 ### Windows
 
-In PowerShell, type `curl.exe`, not `curl`: Windows PowerShell can run `Invoke-WebRequest` for `curl`. The JSON quotes need a different form. Log in with this command (one line):
+In PowerShell, type `curl.exe`, not `curl`: Windows PowerShell can run `Invoke-WebRequest` for `curl`. The login command depends on the PowerShell version. To see the version, run `$PSVersionTable.PSVersion`.
+
+PowerShell 7.3 or later (one line):
+
+```powershell
+curl.exe -c cookies.txt -H "Content-Type: application/json" -d '{"email":"demo@example.com","password":"password123"}' http://localhost:3000/auth/login
+```
+
+Windows PowerShell 5.1 (one line):
 
 ```powershell
 curl.exe --% -c cookies.txt -H "Content-Type: application/json" -d "{\"email\":\"demo@example.com\",\"password\":\"password123\"}" http://localhost:3000/auth/login
