@@ -5,6 +5,7 @@ import { create, getById, list, remove, update } from "./media.controller.ts";
 import {
   createMediaSchema,
   listMediaQuerySchema,
+  mediaIdParamsSchema,
   updateMediaSchema,
 } from "./media.schema.ts";
 
@@ -14,6 +15,10 @@ mediaRouter.use(authenticate);
 
 mediaRouter.get("/", validate({ query: listMediaQuerySchema }), list);
 mediaRouter.post("/", validate({ body: createMediaSchema }), create);
-mediaRouter.get("/:id", getById);
-mediaRouter.patch("/:id", validate({ body: updateMediaSchema }), update);
-mediaRouter.delete("/:id", remove);
+mediaRouter.get("/:id", validate({ params: mediaIdParamsSchema }), getById);
+mediaRouter.patch(
+  "/:id",
+  validate({ params: mediaIdParamsSchema, body: updateMediaSchema }),
+  update,
+);
+mediaRouter.delete("/:id", validate({ params: mediaIdParamsSchema }), remove);

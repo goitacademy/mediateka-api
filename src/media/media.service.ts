@@ -8,7 +8,7 @@ import type {
   UpdateMediaInput,
 } from "./media.schema.ts";
 
-export const MEDIA_NOT_FOUND = "Media item not found";
+const MEDIA_NOT_FOUND = "Media item not found";
 
 const mediaSelect = {
   id: true,

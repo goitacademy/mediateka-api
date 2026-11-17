@@ -28,9 +28,12 @@ export const listMediaQuerySchema = z.object({
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });
 
-export const mediaIdSchema = z.coerce.number().int().min(1).max(2147483647);
+export const mediaIdParamsSchema = z.object({
+  id: z.coerce.number().int().min(1).max(2147483647),
+});
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
 export type ListMediaQuery = z.infer<typeof listMediaQuerySchema>;
+export type MediaIdParams = z.infer<typeof mediaIdParamsSchema>;
