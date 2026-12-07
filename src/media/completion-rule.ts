@@ -1,4 +1,4 @@
-import createError from "http-errors";
+import { ZodError } from "zod";
 import type { MediaStatusValue } from "./media.schema.ts";
 
 export type CompletionState = {
@@ -21,10 +21,13 @@ export function applyCompletionRule(
 
   if (status !== "completed") {
     if (changes.rating !== undefined) {
-      throw createError(
-        400,
-        "rating: Rating is allowed only for completed items",
-      );
+      throw new ZodError([
+        {
+          code: "custom",
+          path: ["rating"],
+          message: "Rating is allowed only for completed items",
+        },
+      ]);
     }
     return { status, rating: null, completedAt: null };
   }

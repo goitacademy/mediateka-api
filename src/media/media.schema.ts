@@ -15,12 +15,18 @@ export const createMediaSchema = z.strictObject({
   rating: ratingSchema.optional(),
 });
 
-export const updateMediaSchema = z.strictObject({
-  title: titleSchema.optional(),
-  type: mediaTypeSchema.optional(),
-  status: mediaStatusSchema.optional(),
-  rating: ratingSchema.optional(),
-});
+export const updateMediaSchema = z
+  .strictObject({
+    title: titleSchema.optional(),
+    type: mediaTypeSchema.optional(),
+    status: mediaStatusSchema.optional(),
+    rating: ratingSchema.optional(),
+  })
+  .refine((changes) => Object.keys(changes).length > 0, {
+    error: "At least one field is required",
+    // Skip when the body already has other errors, such as unknown fields.
+    when: (payload) => payload.issues.length === 0,
+  });
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),

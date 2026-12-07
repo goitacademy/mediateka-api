@@ -8,5 +8,5 @@ export const authRouter = Router();
 
 authRouter.post("/register", validate({ body: registerSchema }), register);
 authRouter.post("/login", validate({ body: loginSchema }), login);
-authRouter.post("/logout", authenticate, logout);
+authRouter.post("/logout", logout);
 authRouter.get("/me", authenticate, me);

@@ -8,6 +8,11 @@ import type { LoginInput, RegisterInput } from "./auth.schema.ts";
 
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
+// Compared against when the email is unknown, so that login takes the same
+// time whether the email exists or not.
+const DUMMY_PASSWORD_HASH =
+  "$2b$10$eTmyy..g5PXmSe/7YoZlpOMiT.VPLHezXMjNwM41UkAyk99.UvHiC";
+
 export type AuthUser = {
   id: number;
   email: string;
@@ -54,7 +59,11 @@ export async function login(input: LoginInput): Promise<AuthResult> {
   const user = await prisma.user.findUnique({
     where: { email: input.email },
   });
-  if (user === null || !(await compare(input.password, user.passwordHash))) {
+  const passwordMatches = await compare(
+    input.password,
+    user?.passwordHash ?? DUMMY_PASSWORD_HASH,
+  );
+  if (user === null || !passwordMatches) {
     throw createError(401, "Invalid email or password");
   }
   const token = await createSession(user.id);

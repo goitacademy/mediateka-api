@@ -2,12 +2,12 @@ import { z } from "zod";
 
 const emailSchema = z.email().toLowerCase();
 
-export const registerSchema = z.object({
+export const registerSchema = z.strictObject({
   email: emailSchema,
   password: z.string().min(8),
 });
 
-export const loginSchema = z.object({
+export const loginSchema = z.strictObject({
   email: emailSchema,
   password: z.string().min(1),
 });
