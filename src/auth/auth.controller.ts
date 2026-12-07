@@ -1,26 +1,12 @@
-import type { CookieOptions, Request, Response } from "express";
-import { env } from "../config/env.ts";
+import type { Request, Response } from "express";
 import {
-  SESSION_COOKIE,
+  clearSessionCookie,
   getAuthUser,
   readSessionToken,
+  setSessionCookie,
 } from "../middleware/authenticate.ts";
 import type { LoginInput, RegisterInput } from "./auth.schema.ts";
 import * as authService from "./auth.service.ts";
-
-const cookieOptions: CookieOptions = {
-  httpOnly: true,
-  sameSite: "lax",
-  path: "/",
-  secure: env.NODE_ENV === "production",
-};
-
-function setSessionCookie(res: Response, token: string): void {
-  res.cookie(SESSION_COOKIE, token, {
-    ...cookieOptions,
-    maxAge: authService.SESSION_TTL_MS,
-  });
-}
 
 export async function register(
   req: Request<Record<string, string>, unknown, RegisterInput>,
@@ -45,7 +31,7 @@ export async function logout(req: Request, res: Response): Promise<void> {
   if (token !== undefined) {
     await authService.logout(token);
   }
-  res.clearCookie(SESSION_COOKIE, cookieOptions);
+  clearSessionCookie(res);
   res.status(204).end();
 }
 

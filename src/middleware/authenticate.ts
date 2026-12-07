@@ -1,13 +1,35 @@
-import type { NextFunction, Request, Response } from "express";
+import type { CookieOptions, NextFunction, Request, Response } from "express";
 import createError from "http-errors";
 import type { AuthUser } from "../auth/auth.service.ts";
-import { findUserBySessionToken } from "../auth/auth.service.ts";
+import {
+  SESSION_TTL_MS,
+  findUserBySessionToken,
+} from "../auth/auth.service.ts";
+import { env } from "../config/env.ts";
 
-export const SESSION_COOKIE = "session";
+const SESSION_COOKIE = "session";
+
+const cookieOptions: CookieOptions = {
+  httpOnly: true,
+  sameSite: "lax",
+  path: "/",
+  secure: env.NODE_ENV === "production",
+};
 
 export function readSessionToken(req: Request): string | undefined {
   const value: unknown = req.cookies[SESSION_COOKIE];
   return typeof value === "string" && value !== "" ? value : undefined;
+}
+
+export function setSessionCookie(res: Response, token: string): void {
+  res.cookie(SESSION_COOKIE, token, {
+    ...cookieOptions,
+    maxAge: SESSION_TTL_MS,
+  });
+}
+
+export function clearSessionCookie(res: Response): void {
+  res.clearCookie(SESSION_COOKIE, cookieOptions);
 }
 
 export async function authenticate(
