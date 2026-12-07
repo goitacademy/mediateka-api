@@ -6,7 +6,7 @@ export const mediaStatusSchema = z.enum(MediaStatus);
 
 const titleSchema = z.string().trim().min(1).max(100);
 
-export const ratingSchema = z.number().int().min(1).max(10);
+export const ratingSchema = z.number().int().min(1).max(5);
 
 export const createMediaSchema = z.strictObject({
   title: titleSchema,
@@ -15,7 +15,12 @@ export const createMediaSchema = z.strictObject({
   rating: ratingSchema.optional(),
 });
 
-export const updateMediaSchema = createMediaSchema.partial();
+export const updateMediaSchema = z.strictObject({
+  title: titleSchema.optional(),
+  type: mediaTypeSchema.optional(),
+  status: mediaStatusSchema.optional(),
+  rating: ratingSchema.optional(),
+});
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
