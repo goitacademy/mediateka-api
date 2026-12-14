@@ -92,6 +92,7 @@ curl.exe -b cookies.txt http://localhost:3000/media
 | `npm run setup`        | Creates `.env`, installs packages, generates the Prisma client |
 | `npm run db:reset`     | Deletes all data, applies migrations, loads the seed           |
 | `npm run dev`          | Starts the server and restarts it on file changes              |
+| `npm test`             | Runs the tests in `src/` on a separate database, `test.db`     |
 | `npm run lint`         | Runs ESLint                                                    |
 | `npm run typecheck`    | Runs the TypeScript compiler without output                    |
 | `npm run format`       | Formats the files with Prettier                                |
